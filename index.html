@@ -32,7 +32,6 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 @keyframes g-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes g-spin-rev{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 @keyframes g-glow{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes g-draw{to{stroke-dashoffset:0}}
 @keyframes g-zoomA{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 @keyframes g-zoomB{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 @keyframes g-textA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -48,14 +47,13 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 .g-a6{animation:g-in 1s ease .9s both}
 .g-float{animation:g-float 6s ease-in-out infinite}
 .g-orb{animation:g-orb 14s ease-in-out infinite}
-.g-marquee{animation:g-marquee 34s linear infinite}
+.g-marquee{animation:g-marquee 44s linear infinite}
 @keyframes g-rim{0%,100%{box-shadow:0 0 0 2px rgba(242,193,46,.85),0 0 26px 4px rgba(242,193,46,.65),0 0 90px 18px rgba(242,193,46,.35),inset 0 -6px 18px rgba(242,193,46,.35)}50%{box-shadow:0 0 0 2px rgba(255,214,102,1),0 0 34px 8px rgba(242,193,46,.8),0 0 120px 28px rgba(242,193,46,.45),inset 0 -6px 18px rgba(242,193,46,.45)}}
 .g-rim{animation:g-rim 4.5s ease-in-out infinite}
-@keyframes g-band{0%,100%{box-shadow:0 0 28px rgba(242,193,46,.55),0 0 0 1px rgba(255,236,170,.6) inset}50%{box-shadow:0 0 52px rgba(242,193,46,.8),0 0 0 1px rgba(255,236,170,.9) inset}}
-.g-band{animation:g-band 4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.g-rim,.g-band{animation:none}}
+.g-band{box-shadow:0 14px 34px rgba(43,38,25,.08)}
+.g-marquee img{flex:none;display:block}
+@media (prefers-reduced-motion:reduce){.g-rim{animation:none}}
 .g-ring{animation:g-spin 90s linear infinite}
-.g-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:g-draw 1.6s cubic-bezier(.2,.8,.2,1) 1s forwards}
 .g-slide{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
 .g-slide-text{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
 .g-bar{transform-origin:right;animation-timing-function:linear;animation-fill-mode:both}
@@ -85,6 +83,12 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 .g-peel{position:relative}
 .g-peel::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:54px;background:linear-gradient(45deg,#F4F1ED 50%,#EADFC4 50%);border-top-right-radius:10px;box-shadow:-6px -6px 14px rgba(0,0,0,.18);transition:width .3s ease,height .3s ease}
 .g-peel:hover::after{width:78px;height:78px}
+.g-clients{width:100%;box-sizing:border-box;padding:112px 0;display:flex;flex-direction:column;gap:56px;align-items:center;text-align:center}
+.g-logos{list-style:none;width:100%;box-sizing:border-box;margin:0;padding:64px 40px;background:#FFFFFF;box-shadow:0 24px 60px rgba(43,38,25,.08);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 32px;align-items:center;justify-items:center}
+.g-logos img{display:block;max-width:100%;height:auto}
+@media (max-width:1100px){.g-logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.g-clients{padding:64px 0;gap:36px}}
+@media (max-width:600px){.g-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding:44px 20px}.g-logos img{max-width:min(100%,150px)}}
 @media (max-width:900px){.g-heropad,.g-hero{padding-top:140px !important}.g-hero-inner{padding:48px 20px 56px !important}.g-h2{font-size:36px !important}.g-sec{padding:64px 20px !important}.g-rail{display:none !important}.g-prow{flex-direction:column !important}.g-pline{display:none !important}.g-film figure{width:260px !important}}
 @media (max-width:860px){.g-specrow{grid-template-columns:1fr 1fr !important;gap:6px 16px !important}.g-fit{min-height:0 !important;padding-top:64px !important}.g-stack{min-height:0 !important;max-height:none !important;display:flex !important;flex-direction:column !important;gap:20px !important}.g-stack-card{position:static !important;width:100% !important;transform:none !important}}
 
@@ -153,14 +157,12 @@ body{margin:0}
 
 <!-- Text side -->
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 32px; position: relative">
-<div class="g-a1" style="display: inline-flex; align-items: center; gap: 12px; color: #F2C12E; font-weight: 600; font-size: 14px"><span style="display: inline-block; width: 28px; height: 2px; background: #F2C12E"></span><span>مصنع سعودي · الرياض</span></div>
-
-<h1 class="g-h1 g-disp g-a2" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1.18; font-weight: 900; color: #FFFFFF">
+<h1 class="g-h1 g-disp g-a2" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1.5; font-weight: 900; color: #FFFFFF">
 <span style="display: block">نصنع الورق..</span>
-<span style="display: block; position: relative">ليصنع <span class="g-outline" style="position: relative; display: inline-block">الفرق<svg aria-hidden="true" viewBox="0 0 300 40" preserveAspectRatio="none" style="position: absolute; right: -4%; left: -4%; bottom: -10px; width: 108%; height: 26px"><path class="g-draw" d="M4 30 C 60 10, 120 34, 180 18 S 270 8, 296 24" fill="none" stroke="#F2C12E" stroke-width="7" stroke-linecap="round"></path></svg></span></span>
+<span style="display: block; position: relative">ليصنع <span class="g-outline" style="position: relative; display: inline-block">الفرق</span></span>
 </h1>
 
-<p class="g-a3" style="margin: 0; font-size: 17px; line-height: 1.95; color: #E6DFD3; max-width: 560px">من الرياض إلى جميع مناطق المملكة، نقدم حلولاً ورقية متكاملة للقطاعات التجارية والصناعية، تشمل تصنيع الكاشير رول الحراري، ستيكر الرول الورقي والبلاستيك، ستيكر الباركود، ستيكر أمني، ستيكر هولوجرام، تصنيع العلب والأكياس الفاخرة، جميع المنتجات الورقية بجودة موثوقة تلبي احتياجات أعمالكم.</p>
+<p class="g-a3" style="margin: 0; font-size: 17px; line-height: 1.95; color: #E6DFD3; max-width: 560px">جوباكو شركة سعودية متخصصة في تصنيع جميع أنواع العلب والأكياس والملصقات والكاش رول التي تستخدم في المصانع، المطاعم، الكافيهات، محلات التجزئة. نطبق أعلى معايير الجودة ونسعى لتطوير أنشطتنا لتلبية متطلبات السوق.</p>
 
 <div class="g-a4" style="display: flex; gap: 16px; flex-wrap: wrap">
 <a class="g-btn" href="contact.html" style="background: #F2C12E; color: #2B2619; font-weight: 700; padding: 16px 32px; border-radius: 999px; font-size: 17px; text-decoration: none; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><span>اطلب عرض سعر</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
@@ -189,7 +191,7 @@ body{margin:0}
 <div class="g-slide-text g-disp" style="position: absolute; bottom: 10%; right: 0; background: #F2C12E; color: #2B2619; font-size: 14px; font-weight: 800; padding: 10px 16px; border-radius: 14px; transform: rotate(6deg); box-shadow: 0 16px 36px rgba(242,193,46,.35); animation-name: g-textA; animation-delay: .24s"><span data-gp="num">1</span> / 6</div>
 </div>
 <div style="width: 100%; max-width: 560px; text-align: center; display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
-<div class="g-slide-text g-disp" style="font-size: 30px; font-weight: 800; line-height: 1.2; color: #FFFFFF; animation-name: g-textA; animation-delay: .08s"><span data-gp="title">رول الكاشير الحراري</span></div>
+<div class="g-slide-text g-disp" style="font-size: 30px; font-weight: 800; line-height: 1.45; color: #FFFFFF; animation-name: g-textA; animation-delay: .08s"><span data-gp="title">رول الكاشير الحراري</span></div>
 <div class="g-slide-text" style="font-size: 15px; color: #D9D1C3; animation-name: g-textA; animation-delay: .16s"><span data-gp="lead">ورق عالي الجودة يحافظ على طابعتك من التلف</span></div>
 <div aria-hidden="true" style="height: 3px; width: 160px; margin: 10px auto 0; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden"><div id="gp-bar" class="g-bar" style="height: 100%; background: #F2C12E; animation-name: g-barA; animation-duration: 6s; animation-play-state: running"></div></div>
 </div>
@@ -213,12 +215,12 @@ body{margin:0}
 </section>
 
 <!-- ===== CLIENTS BAND ===== -->
-<div class="g-band" style="position: relative; z-index: 3; overflow: hidden; background: linear-gradient(90deg, #E9B521 0%, #F2C12E 30%, #FFD866 50%, #F2C12E 70%, #E9B521 100%); color: #2B2619; display: flex; align-items: stretch">
+<div class="g-band" style="position: relative; z-index: 3; overflow: hidden; background: #FFFFFF; color: #2B2619; display: flex; align-items: stretch">
 <div class="g-disp" style="flex: none; display: flex; align-items: center; gap: 10px; background: #2B2619; color: #F2C12E; padding: 0 28px; font-size: 15px; font-weight: 800; white-space: nowrap; position: relative; z-index: 2; box-shadow: 0 0 30px rgba(43,38,25,.4)">شركاء النجاح</div>
-<div aria-label="من عملائنا: المراعي، الصافي، نادك، ندى، سليمان الحبيب، باجة، عنوان القهوة، الناضج، سنابل السلام، سعد الدين، أمريكانا، نايس ون، نمق" role="img" class="g-disp" style="flex: 1; min-width: 0; overflow: hidden; padding: 16px 0; white-space: nowrap; font-weight: 700; font-size: 20px">
-<div class="g-marquee" aria-hidden="true" style="display: inline-flex; gap: 36px; padding-right: 36px">
-<span>المراعي</span><span style="opacity: .55">✦</span><span>الصافي</span><span style="opacity: .55">✦</span><span>نادك</span><span style="opacity: .55">✦</span><span>ندى</span><span style="opacity: .55">✦</span><span>سليمان الحبيب</span><span style="opacity: .55">✦</span><span>باجة</span><span style="opacity: .55">✦</span><span>عنوان القهوة</span><span style="opacity: .55">✦</span><span>الناضج</span><span style="opacity: .55">✦</span><span>سنابل السلام</span><span style="opacity: .55">✦</span><span>سعد الدين</span><span style="opacity: .55">✦</span><span>أمريكانا</span><span style="opacity: .55">✦</span><span>نايس ون</span><span style="opacity: .55">✦</span><span>نمق</span><span style="opacity: .55">✦</span>
-<span>المراعي</span><span style="opacity: .55">✦</span><span>الصافي</span><span style="opacity: .55">✦</span><span>نادك</span><span style="opacity: .55">✦</span><span>ندى</span><span style="opacity: .55">✦</span><span>سليمان الحبيب</span><span style="opacity: .55">✦</span><span>باجة</span><span style="opacity: .55">✦</span><span>عنوان القهوة</span><span style="opacity: .55">✦</span><span>الناضج</span><span style="opacity: .55">✦</span><span>سنابل السلام</span><span style="opacity: .55">✦</span><span>سعد الدين</span><span style="opacity: .55">✦</span><span>أمريكانا</span><span style="opacity: .55">✦</span><span>نايس ون</span><span style="opacity: .55">✦</span><span>نمق</span><span style="opacity: .55">✦</span>
+<div aria-label="من عملائنا: المراعي، نادك، الصافي، ندى، اكسترا، أسواق العثيم، د. سليمان الحبيب، الفنار، نص مليون، مزاج، عنوان القهوة، فرن الضيعة" role="img" class="g-disp" style="flex: 1; min-width: 0; overflow: hidden; padding: 18px 0; white-space: nowrap">
+<div class="g-marquee" aria-hidden="true" style="display: inline-flex; align-items: center; gap: 44px; padding-inline-end: 44px; height: 44px; vertical-align: top">
+<img src="assets/clients/almarai.png" alt="" width="67" height="43"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/nadec.png" alt="" width="45" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/alsafi.png" alt="" width="83" height="35"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/nada.png" alt="" width="51" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/extra.png" alt="" width="58" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/othaim.png" alt="" width="84" height="35"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/sulaiman-alhabib.png" alt="" width="111" height="26"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/alfanar.png" alt="" width="97" height="30"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/half-million.png" alt="" width="78" height="37"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/mezaj.png" alt="" width="73" height="40"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/coffee-address.png" alt="" width="53" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/forn-aldaya.png" alt="" width="81" height="36"><img src="assets/logo-mark.png" alt="" width="30" height="26">
+<img src="assets/clients/almarai.png" alt="" width="67" height="43"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/nadec.png" alt="" width="45" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/alsafi.png" alt="" width="83" height="35"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/nada.png" alt="" width="51" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/extra.png" alt="" width="58" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/othaim.png" alt="" width="84" height="35"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/sulaiman-alhabib.png" alt="" width="111" height="26"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/alfanar.png" alt="" width="97" height="30"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/half-million.png" alt="" width="78" height="37"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/mezaj.png" alt="" width="73" height="40"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/coffee-address.png" alt="" width="53" height="44"><img src="assets/logo-mark.png" alt="" width="30" height="26"><img src="assets/clients/forn-aldaya.png" alt="" width="81" height="36"><img src="assets/logo-mark.png" alt="" width="30" height="26">
 </div>
 </div>
 </div>
@@ -247,7 +249,7 @@ body{margin:0}
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px">
 <div>
 <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #7A6538; font-weight: 700"><span style="width: 48px; height: 1px; background: #7A6538"></span><span>منتجاتنا</span></div>
-<h2 class="g-h2 g-disp" style="margin: 8px 0 0; font-size: 64px; line-height: 1.1; color: #2B2619; font-weight: 900">ستة منتجات.<br><span class="g-outline-ink">خط إنتاج واحد.</span></h2>
+<h2 class="g-h2 g-disp" style="margin: 8px 0 0; font-size: 64px; line-height: 1.4; color: #2B2619; font-weight: 900">ستة منتجات.<br><span class="g-outline-ink">خط إنتاج واحد.</span></h2>
 </div>
 <p style="margin: 0; max-width: 400px; font-size: 16px; line-height: 1.8; color: #4A4234">كل ما يحتاجه مطعمك أو متجرك أو صيدليتك ليُطبع، يُلصق، ويُغلّف باسمك.</p>
 </div>
@@ -257,7 +259,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">01</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">رول الكاشير الحراري</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">رول الكاشير الحراري</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">صنع من ورق عالي الجودة للحفاظ على الطابعة من التلف. متوافق مع جميع طابعات الكاشير الحرارية، ويستخدم في المطاعم، الكافيهات، السوبر ماركت والصيدليات.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">40</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">57</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">70</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">80</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">110</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">55gsm</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">70gsm</span>
@@ -277,7 +279,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row-reverse; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">02</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">استيكرات الباركود</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">استيكرات الباركود</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">لاصقة قوية غير قابلة للإزالة، تستخدم في الصيدليات، المحلات، المعارض والملابس — ومناسبة لطابعات الباركود الحرارية.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">4×2</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">5×3</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">5×2.5</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">لاصق دائم</span>
@@ -297,7 +299,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">03</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">استيكرات مطبوعة</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">استيكرات مطبوعة</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">مطبوعة على ورق، بلاستيك أو شفاف. مقاومة للماء والرطوبة، سهلة الإزالة دون ترك أثر، ويمكن الكتابة عليها — لتغليف الطعام أو المنتج، أو للصقها على العلب والكراتين.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">PPZ</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">DTL</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">TTL</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">مقاس حسب الطلب</span>
@@ -317,7 +319,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row-reverse; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">04</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">تصنيع الأكياس</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">تصنيع الأكياس</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">نقوم بتصميم وتصنيع الأكياس بهويتك التجارية، ونتميز بأفكار مبتكرة ومتجددة تبرز علامتك التجارية بأسلوب يليق بها.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">ورقي</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">بهويتك</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">تصميم مبتكر</span>
@@ -337,7 +339,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">05</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">تصنيع العلب</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">تصنيع العلب</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">علب الشوكولاتة والحلويات، الكافيهات والمطاعم، العود والعطور، المنتجات الغذائية ومنتجات العناية — بخامات ومواصفات متعددة حسب احتياج المنتج ضمن خطوط إنتاج خاصة.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">شوكولاتة</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">عطور وعود</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">أغذية</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">عناية</span>
@@ -357,7 +359,7 @@ body{margin:0}
 <a class="g-row g-prow rv" href="contact.html" style="display: flex; flex-direction: row-reverse; align-items: center; gap: 40px; padding: 36px 28px; border-radius: 24px; text-decoration: none; color: #2B2619; position: relative">
 <div class="g-num g-disp" aria-hidden="true" style="flex: none; font-size: 96px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #B8AE9E; width: 130px; text-align: center; direction: ltr">06</div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.2">استيكر أمني - هولوجرام</h3>
+<h3 class="g-disp" style="margin: 0; font-size: 34px; font-weight: 800; color: #2B2619; line-height: 1.45">استيكر أمني - هولوجرام</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4234; max-width: 460px">ملصق أمني يتميز بسمات خاصة غير قابلة للتقليد، مصنع بخامة ذات مواصفات أمنية عالية الجودة لضمان الحماية والتميز وعدم التقليد.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
 <span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">هولوجرام</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">غير قابل للتقليد</span><span class="g-mono" style="font-size: 12px; font-weight: 600; background: #F4F1ED; border: 1px dashed #B8AE9E; color: #6B5A3E; padding: 6px 10px; border-radius: 6px">حماية</span>
@@ -380,7 +382,7 @@ body{margin:0}
 <div style="max-width: 1440px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div class="rv">
 <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #F2C12E; font-weight: 700"><span style="width: 48px; height: 1px; background: #F2C12E"></span><span>من خطوط إنتاجنا</span></div>
-<h2 class="g-h2 g-disp" style="margin: 8px 0 0; font-size: 56px; line-height: 1.1; color: #FFFFFF; font-weight: 900">علامات تعرفها،<br><span class="g-outline-ink">خرجت من مصنعنا</span></h2>
+<h2 class="g-h2 g-disp" style="margin: 8px 0 0; font-size: 56px; line-height: 1.4; color: #FFFFFF; font-weight: 900">علامات تعرفها،<br><span class="g-outline-ink">خرجت من مصنعنا</span></h2>
 </div>
 <p class="g-serif rv rv-d1" style="margin: 0; max-width: 460px; font-size: 22px; line-height: 1.7; color: #D9D1C3">من خطوط إنتاجنا في الرياض، إلى تفاصيل تجربة العميل في كل أنحاء المملكة.</p>
 </div>
@@ -397,7 +399,7 @@ body{margin:0}
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
 <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #7A6538; font-weight: 700"><span style="width: 48px; height: 1px; background: #7A6538"></span><span>التصنيع</span></div>
-<h2 class="g-h2 g-disp" style="margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; color: #2B2619; font-weight: 900">تقنيات متطورة.<br>جودة نصنعها في كل تفصيل.</h2>
+<h2 class="g-h2 g-disp" style="margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.4; color: #2B2619; font-weight: 900">تقنيات متطورة.<br>جودة نصنعها في كل تفصيل.</h2>
 
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A4234; max-width: 480px">نعتمد على أحدث تقنيات التصنيع والطباعة، ومعدات صُممت خصيصاً لـ جوباكو، لنقدم منتجات بمعايير عالية من الجودة والدقة، تعكس هوية علامتك التجارية وتواكب تطلعاتك.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0">
@@ -429,7 +431,7 @@ body{margin:0}
 <!-- ===== PROCESS: perforated conveyor ===== -->
 <section style="background: #FFFFFF">
 <div class="g-sec" style="max-width: 1440px; margin: 0 auto; padding: 112px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
-<h2 class="g-h2 g-disp rv" style="margin: 0; font-size: 56px; line-height: 1.1; color: #2B2619; font-weight: 900">من الفكرة إلى الرف<br><span class="g-outline-ink">في أربع خطوات</span></h2>
+<h2 class="g-h2 g-disp rv" style="margin: 0; font-size: 56px; line-height: 1.4; color: #2B2619; font-weight: 900">من الفكرة إلى الرف<br><span class="g-outline-ink">في أربع خطوات</span></h2>
 <div style="position: relative">
 <div class="rv-line g-pline" aria-hidden="true" style="position: absolute; top: 34px; right: 0; left: 0; border-top: 3px dashed #F2C12E"></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; position: relative">
@@ -443,13 +445,23 @@ body{margin:0}
 </section>
 
 <!-- ===== PULL QUOTE + CLIENTS ===== -->
-<section id="clients" class="g-sec" style="max-width: 1440px; margin: 0 auto; padding: 112px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px; align-items: center; text-align: center">
-<div class="g-serif rv" style="font-size: clamp(32px, 4vw, 54px); line-height: 1.5; color: #2B2619; max-width: 900px; position: relative">
-<span aria-hidden="true" style="position: absolute; top: -24px; right: -8px; font-size: 120px; line-height: 1; color: rgba(242,193,46,.5)">«</span>
-نهتم بالتفاصيل،<br><em style="color: #6B5A3E">لنصنع ثقة تدوم.</em>
-</div>
-<div class="rv rv-d2" style="width: 100%; max-width: 960px; background: #FFFFFF; border-radius: 22px; padding: 28px; box-shadow: 0 24px 60px rgba(43,38,25,.08)"><img src="assets/clients.jpg" alt="شعارات عملاء جوباكو: نادك، الصافي، المراعي، ندى، فرن الضيعة، نص مليون، مزاج، عنوان القهوة، الفنار، د. سليمان الحبيب، العثيم، اكسترا، باجة" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"></div>
-<div class="rv rv-d3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 960px" aria-label="عملاء آخرون"><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">الناضج</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">سنابل السلام</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">سعد الدين</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">أمريكانا</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">نايس ون</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">نمق</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">باجة</span></div>
+<section id="clients" class="g-clients">
+<h2 class="g-h2 g-disp rv" style="margin: 0; padding: 0 20px; font-size: 56px; line-height: 1.4; color: #2B2619; font-weight: 900">نهتم بالتفاصيل،<br><span class="g-outline-ink">لنصنع ثقة تدوم.</span></h2>
+<ul class="g-logos rv rv-d2" aria-label="عملاء جوباكو">
+<li><img src="assets/clients/almarai.png" alt="المراعي" width="184" height="119"></li>
+<li><img src="assets/clients/nadec.png" alt="نادك" width="122" height="120"></li>
+<li><img src="assets/clients/alsafi.png" alt="الصافي" width="177" height="74"></li>
+<li><img src="assets/clients/nada.png" alt="ندى" width="112" height="96"></li>
+<li><img src="assets/clients/extra.png" alt="اكسترا" width="160" height="121"></li>
+<li><img src="assets/clients/othaim.png" alt="أسواق العثيم" width="184" height="76"></li>
+<li><img src="assets/clients/sulaiman-alhabib.png" alt="د. سليمان الحبيب" width="215" height="51"></li>
+<li><img src="assets/clients/alfanar.png" alt="الفنار" width="196" height="60"></li>
+<li><img src="assets/clients/half-million.png" alt="نص مليون" width="190" height="90"></li>
+<li><img src="assets/clients/mezaj.png" alt="مزاج" width="174" height="94"></li>
+<li><img src="assets/clients/coffee-address.png" alt="عنوان القهوة" width="147" height="121"></li>
+<li><img src="assets/clients/forn-aldaya.png" alt="فرن الضيعة" width="196" height="87"></li>
+</ul>
+<div class="rv rv-d3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 960px; padding: 0 20px" aria-label="عملاء آخرون"><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">الناضج</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">سنابل السلام</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">سعد الدين</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">أمريكانا</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">نايس ون</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">نمق</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">باجة</span></div>
 </section>
 
 <!-- ===== CTA: big sticker with peel corner ===== -->
@@ -457,7 +469,7 @@ body{margin:0}
 <div class="g-peel rv" style="position: relative; overflow: hidden; border-radius: 32px; background: #F2C12E; color: #2B2619; padding: 80px 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; box-shadow: 0 40px 80px rgba(242,193,46,.3)">
 <div aria-hidden="true" style="position: absolute; top: -160px; left: 10%; width: 420px; height: 420px; border-radius: 50%; background: rgba(255,255,255,.25); pointer-events: none"></div>
 <div style="position: relative; max-width: 680px; display: flex; flex-direction: column; gap: 14px">
-<h2 class="g-h2 g-disp" style="margin: 0; font-size: 56px; line-height: 1.1; font-weight: 900">جاهز تطبع هويتك<br>على منتجاتك؟</h2>
+<h2 class="g-h2 g-disp" style="margin: 0; font-size: 56px; line-height: 1.4; font-weight: 900">جاهز تطبع هويتك<br>على منتجاتك؟</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #3F362A">أرسل لنا المقاسات والكمية، ويعود إليك فريقنا بعرض سعر وعينة خلال يوم عمل.</p>
 </div>
 <a class="g-btn" href="contact.html" style="position: relative; background: #2B2619; color: #F2C12E; font-weight: 700; padding: 20px 40px; border-radius: 999px; font-size: 18px; text-decoration: none; min-height: 60px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><span>تواصل معنا الآن</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
@@ -496,7 +508,7 @@ body{margin:0}
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
 <div style="font-weight: 700; color: #F2C12E; margin-bottom: 6px">تواصل</div>
-<div style="color: #D9D1C3">الرياض - المدينة الصناعية الثانية</div>
+<a href="https://www.google.com/maps?q=24.5522892,46.8774131&amp;z=17&amp;hl=ar" target="_blank" rel="noopener" style="color: #D9D1C3">الرياض - المدينة الصناعية الثانية</a>
 <div style="color: #D9D1C3">ص.ب 3594، الرياض 14327</div>
 <a href="tel:+966580030029" dir="ltr" style="text-align: right">0580030029</a>
 <a href="https://www.gopaco.com.sa" dir="ltr" style="text-align: right">www.gopaco.com.sa</a>
