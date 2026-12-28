@@ -22,7 +22,7 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 @keyframes g-in{from{opacity:0}to{opacity:1}}
 @keyframes g-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes g-orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.15)}}
-@keyframes g-marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes g-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes g-film{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .g-film{animation:g-film 70s linear infinite}
 .g-strip:hover .g-film{animation-play-state:paused}
@@ -32,7 +32,6 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 @keyframes g-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes g-spin-rev{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 @keyframes g-glow{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes g-draw{to{stroke-dashoffset:0}}
 @keyframes g-zoomA{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 @keyframes g-zoomB{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 @keyframes g-textA{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -50,12 +49,11 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 .g-orb{animation:g-orb 14s ease-in-out infinite}
 @keyframes g-rim{0%,100%{box-shadow:0 0 0 2px rgba(242,193,46,.85),0 0 26px 4px rgba(242,193,46,.65),0 0 90px 18px rgba(242,193,46,.35),inset 0 -6px 18px rgba(242,193,46,.35)}50%{box-shadow:0 0 0 2px rgba(255,214,102,1),0 0 34px 8px rgba(242,193,46,.8),0 0 120px 28px rgba(242,193,46,.45),inset 0 -6px 18px rgba(242,193,46,.45)}}
 .g-rim{animation:g-rim 4.5s ease-in-out infinite}
-@keyframes g-band{0%,100%{box-shadow:0 0 28px rgba(242,193,46,.55),0 0 0 1px rgba(255,236,170,.6) inset}50%{box-shadow:0 0 52px rgba(242,193,46,.8),0 0 0 1px rgba(255,236,170,.9) inset}}
-.g-band{animation:g-band 4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.g-rim,.g-band{animation:none}}
-.g-marquee{animation:g-marquee 34s linear infinite}
+.g-band{box-shadow:0 14px 34px rgba(43,38,25,.08)}
+.g-marquee img{flex:none;display:block}
+@media (prefers-reduced-motion:reduce){.g-rim{animation:none}}
+.g-marquee{animation:g-marquee 44s linear infinite}
 .g-ring{animation:g-spin 90s linear infinite}
-.g-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:g-draw 1.6s cubic-bezier(.2,.8,.2,1) 1s forwards}
 .g-slide{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
 .g-slide-text{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
 .g-bar{transform-origin:right;animation-timing-function:linear;animation-fill-mode:both}
@@ -85,6 +83,12 @@ a{color:#6B5A3E}a:hover{color:#2B2619}
 .g-peel{position:relative}
 .g-peel::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:54px;background:linear-gradient(45deg,#F4F1ED 50%,#EADFC4 50%);border-top-right-radius:10px;box-shadow:-6px -6px 14px rgba(0,0,0,.18);transition:width .3s ease,height .3s ease}
 .g-peel:hover::after{width:78px;height:78px}
+.g-clients{width:100%;box-sizing:border-box;padding:112px 0;display:flex;flex-direction:column;gap:56px;align-items:center;text-align:center}
+.g-logos{list-style:none;width:100%;box-sizing:border-box;margin:0;padding:64px 40px;background:#FFFFFF;box-shadow:0 24px 60px rgba(43,38,25,.08);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 32px;align-items:center;justify-items:center}
+.g-logos img{display:block;max-width:100%;height:auto}
+@media (max-width:1100px){.g-logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.g-clients{padding:64px 0;gap:36px}}
+@media (max-width:600px){.g-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;padding:44px 20px}.g-logos img{max-width:min(100%,150px)}}
 @media (max-width:900px){.g-heropad,.g-hero{padding-top:140px !important}.g-hero-inner{padding:48px 20px 56px !important}.g-h2{font-size:36px !important}.g-sec{padding:64px 20px !important}.g-rail{display:none !important}.g-prow{flex-direction:column !important}.g-pline{display:none !important}.g-film figure{width:260px !important}}
 @media (max-width:860px){.g-specrow{grid-template-columns:1fr 1fr !important;gap:6px 16px !important}.g-fit{min-height:0 !important;padding-top:64px !important}.g-stack{min-height:0 !important;max-height:none !important;display:flex !important;flex-direction:column !important;gap:20px !important}.g-stack-card{position:static !important;width:100% !important;transform:none !important}}
 
@@ -153,14 +157,12 @@ body{margin:0}
 
 <!-- Text side -->
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 32px; position: relative">
-<div class="g-a1" style="display: inline-flex; align-items: center; gap: 12px; color: #F2C12E; font-weight: 600; font-size: 14px"><span style="display: inline-block; width: 28px; height: 2px; background: #F2C12E"></span><span>Saudi factory · Riyadh</span></div>
-
 <h1 class="g-h1 g-disp g-a2" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1.18; font-weight: 900; color: #FFFFFF">
 <span style="display: block">We make paper..</span>
-<span style="display: block; position: relative">that makes <span class="g-outline" style="position: relative; display: inline-block">a difference<svg aria-hidden="true" viewBox="0 0 300 40" preserveAspectRatio="none" style="position: absolute; right: -4%; left: -4%; bottom: -10px; width: 108%; height: 26px"><path class="g-draw" d="M4 30 C 60 10, 120 34, 180 18 S 270 8, 296 24" fill="none" stroke="#F2C12E" stroke-width="7" stroke-linecap="round"></path></svg></span></span>
+<span style="display: block; position: relative">that makes <span class="g-outline" style="position: relative; display: inline-block">a difference</span></span>
 </h1>
 
-<p class="g-a3" style="margin: 0; font-size: 17px; line-height: 1.85; color: #E6DFD3; max-width: 560px">From Riyadh to every region of the Kingdom, we deliver complete paper solutions for the commercial and industrial sectors: thermal cashier rolls, paper and plastic roll stickers, barcode stickers, security stickers, hologram stickers, premium boxes and bags — every paper product, with reliable quality that meets your business needs.</p>
+<p class="g-a3" style="margin: 0; font-size: 17px; line-height: 1.85; color: #E6DFD3; max-width: 560px">GOPACO is a Saudi company specialising in manufacturing all types of boxes, bags, stickers and cash rolls used in factories, restaurants, cafés and retail shops. We apply the highest quality standards and keep developing our work to meet market demands.</p>
 
 <div class="g-a4" style="display: flex; gap: 16px; flex-wrap: wrap">
 <a class="g-btn" href="contact.html" style="background: #F2C12E; color: #2B2619; font-weight: 700; padding: 16px 32px; border-radius: 999px; font-size: 17px; text-decoration: none; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px"><span>Request a quote</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
@@ -213,12 +215,12 @@ body{margin:0}
 </section>
 
 <!-- ===== CLIENTS BAND ===== -->
-<div class="g-band" style="position: relative; z-index: 3; overflow: hidden; background: linear-gradient(90deg, #E9B521 0%, #F2C12E 30%, #FFD866 50%, #F2C12E 70%, #E9B521 100%); color: #2B2619; display: flex; align-items: stretch">
+<div class="g-band" style="position: relative; z-index: 3; overflow: hidden; background: #FFFFFF; color: #2B2619; display: flex; align-items: stretch">
 <div class="g-disp" style="flex: none; display: flex; align-items: center; background: #2B2619; color: #F2C12E; padding: 0 28px; font-size: 15px; font-weight: 800; white-space: nowrap; position: relative; z-index: 2; box-shadow: 0 0 30px rgba(43,38,25,.4)">Trusted by</div>
-<div aria-label="Some of our clients: Almarai, Al Safi, NADEC, Nada, Dr. Sulaiman Al Habib, Baja, Coffee Address, Al Nadij, Sanabel Al Salam, Saad Eddin, Americana, Nice One, Namq" role="img" class="g-disp" style="flex: 1; min-width: 0; overflow: hidden; padding: 16px 0; white-space: nowrap; font-weight: 700; font-size: 20px">
-<div class="g-marquee" aria-hidden="true" style="display: inline-flex; gap: 36px; padding-right: 36px">
-<span>Almarai</span><span style="opacity: .55">✦</span><span>Al Safi</span><span style="opacity: .55">✦</span><span>NADEC</span><span style="opacity: .55">✦</span><span>Nada</span><span style="opacity: .55">✦</span><span>Dr. Sulaiman Al Habib</span><span style="opacity: .55">✦</span><span>Baja</span><span style="opacity: .55">✦</span><span>Coffee Address</span><span style="opacity: .55">✦</span><span>Al Nadij</span><span style="opacity: .55">✦</span><span>Sanabel Al Salam</span><span style="opacity: .55">✦</span><span>Saad Eddin</span><span style="opacity: .55">✦</span><span>Americana</span><span style="opacity: .55">✦</span><span>Nice One</span><span style="opacity: .55">✦</span><span>Namq</span><span style="opacity: .55">✦</span>
-<span>Almarai</span><span style="opacity: .55">✦</span><span>Al Safi</span><span style="opacity: .55">✦</span><span>NADEC</span><span style="opacity: .55">✦</span><span>Nada</span><span style="opacity: .55">✦</span><span>Dr. Sulaiman Al Habib</span><span style="opacity: .55">✦</span><span>Baja</span><span style="opacity: .55">✦</span><span>Coffee Address</span><span style="opacity: .55">✦</span><span>Al Nadij</span><span style="opacity: .55">✦</span><span>Sanabel Al Salam</span><span style="opacity: .55">✦</span><span>Saad Eddin</span><span style="opacity: .55">✦</span><span>Americana</span><span style="opacity: .55">✦</span><span>Nice One</span><span style="opacity: .55">✦</span><span>Namq</span><span style="opacity: .55">✦</span>
+<div aria-label="Some of our clients: Almarai, Nadec, Alsafi, Nada, Extra, Othaim, Dr. Sulaiman Al Habib, Alfanar, Half Million, Mezaj, Coffee Address, Forn Aldaya" role="img" class="g-disp" style="flex: 1; min-width: 0; overflow: hidden; padding: 18px 0; white-space: nowrap">
+<div class="g-marquee" aria-hidden="true" style="display: inline-flex; align-items: center; gap: 44px; padding-inline-end: 44px; height: 44px; vertical-align: top">
+<img src="../assets/clients/almarai.png" alt="" width="67" height="43"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/nadec.png" alt="" width="45" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/alsafi.png" alt="" width="83" height="35"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/nada.png" alt="" width="51" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/extra.png" alt="" width="58" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/othaim.png" alt="" width="84" height="35"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/sulaiman-alhabib.png" alt="" width="111" height="26"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/alfanar.png" alt="" width="97" height="30"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/half-million.png" alt="" width="78" height="37"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/mezaj.png" alt="" width="73" height="40"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/coffee-address.png" alt="" width="53" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/forn-aldaya.png" alt="" width="81" height="36"><img src="../assets/logo-mark.png" alt="" width="30" height="26">
+<img src="../assets/clients/almarai.png" alt="" width="67" height="43"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/nadec.png" alt="" width="45" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/alsafi.png" alt="" width="83" height="35"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/nada.png" alt="" width="51" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/extra.png" alt="" width="58" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/othaim.png" alt="" width="84" height="35"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/sulaiman-alhabib.png" alt="" width="111" height="26"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/alfanar.png" alt="" width="97" height="30"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/half-million.png" alt="" width="78" height="37"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/mezaj.png" alt="" width="73" height="40"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/coffee-address.png" alt="" width="53" height="44"><img src="../assets/logo-mark.png" alt="" width="30" height="26"><img src="../assets/clients/forn-aldaya.png" alt="" width="81" height="36"><img src="../assets/logo-mark.png" alt="" width="30" height="26">
 </div>
 </div>
 </div>
@@ -443,13 +445,23 @@ body{margin:0}
 </section>
 
 <!-- ===== PULL QUOTE + CLIENTS ===== -->
-<section id="clients" class="g-sec" style="max-width: 1440px; margin: 0 auto; padding: 112px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px; align-items: center; text-align: center">
-<div class="g-serif rv" style="font-size: clamp(32px, 4vw, 54px); line-height: 1.5; color: #2B2619; max-width: 900px; position: relative">
-<span aria-hidden="true" style="position: absolute; top: -24px; right: -8px; font-size: 120px; line-height: 1; color: rgba(242,193,46,.5)">“</span>
-We focus on details,<br><em style="color: #6B5A3E">to build trust that lasts.</em>
-</div>
-<div class="rv rv-d2" style="width: 100%; max-width: 960px; background: #FFFFFF; border-radius: 22px; padding: 28px; box-shadow: 0 24px 60px rgba(43,38,25,.08)"><img src="../assets/clients.jpg" alt="GOPACO client logos: Nadec, Al Safi, Almarai, Nada, Forn Al Dai'a, Half Million, Mezaj, Coffee Address, Alfanar, Dr. Sulaiman Al Habib, Othaim, eXtra, Baja" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"></div>
-<div class="rv rv-d3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 960px" aria-label="More clients"><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Al Nadij</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Sanabel Al Salam</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Saad Eddin</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Americana</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Nice One</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Namq</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Baja</span></div>
+<section id="clients" class="g-clients">
+<h2 class="g-h2 g-disp rv" style="margin: 0; padding: 0 20px; font-size: 56px; line-height: 1.1; color: #2B2619; font-weight: 900">We focus on details,<br><span class="g-outline-ink">to build trust that lasts.</span></h2>
+<ul class="g-logos rv rv-d2" aria-label="GOPACO's clients">
+<li><img src="../assets/clients/almarai.png" alt="Almarai" width="184" height="119"></li>
+<li><img src="../assets/clients/nadec.png" alt="Nadec" width="122" height="120"></li>
+<li><img src="../assets/clients/alsafi.png" alt="Alsafi" width="177" height="74"></li>
+<li><img src="../assets/clients/nada.png" alt="Nada" width="112" height="96"></li>
+<li><img src="../assets/clients/extra.png" alt="Extra" width="160" height="121"></li>
+<li><img src="../assets/clients/othaim.png" alt="Othaim" width="184" height="76"></li>
+<li><img src="../assets/clients/sulaiman-alhabib.png" alt="Dr. Sulaiman Al Habib" width="215" height="51"></li>
+<li><img src="../assets/clients/alfanar.png" alt="Alfanar" width="196" height="60"></li>
+<li><img src="../assets/clients/half-million.png" alt="Half Million" width="190" height="90"></li>
+<li><img src="../assets/clients/mezaj.png" alt="Mezaj" width="174" height="94"></li>
+<li><img src="../assets/clients/coffee-address.png" alt="Coffee Address" width="147" height="121"></li>
+<li><img src="../assets/clients/forn-aldaya.png" alt="Forn Aldaya" width="196" height="87"></li>
+</ul>
+<div class="rv rv-d3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 960px; padding: 0 20px" aria-label="More clients"><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Al Nadij</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Sanabel Al Salam</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Saad Eddin</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Americana</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Nice One</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Namq</span><span class="g-disp" style="font-size: 16px; font-weight: 800; color: #2B2619; background: #FFFFFF; border: 1.5px solid #F2C12E; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(242,193,46,.18)">Baja</span></div>
 </section>
 
 <!-- ===== CTA: big sticker with peel corner ===== -->
@@ -496,7 +508,7 @@ We focus on details,<br><em style="color: #6B5A3E">to build trust that lasts.</e
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
 <div style="font-weight: 700; color: #F2C12E; margin-bottom: 6px">Contact</div>
-<div style="color: #D9D1C3">Riyadh - Second Industrial City</div>
+<a href="https://www.google.com/maps?q=24.5522892,46.8774131&amp;z=17&amp;hl=en" target="_blank" rel="noopener" style="color: #D9D1C3">Riyadh - Second Industrial City</a>
 <div style="color: #D9D1C3">P.O. Box 3594, Riyadh 14327</div>
 <a href="tel:+966580030029">0580030029</a>
 <a href="https://www.gopaco.com.sa" dir="ltr" style="text-align: right">www.gopaco.com.sa</a>
